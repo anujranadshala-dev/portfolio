@@ -80,6 +80,20 @@ cd frontend && npx ng test --watch=false
 > (`C:\portfolio\frontend`, not `c:\portfolio\frontend`). Otherwise Vitest fails with
 > "failed to find the runner".
 
+## Contact form email
+
+Every contact message is saved to SQLite **and** emailed to you through Gmail SMTP. Email is
+skipped if no password is set, and the message is still saved.
+
+1. Turn on **2-Step Verification** for your Google account.
+2. Create an **App Password**: https://myaccount.google.com/apppasswords
+3. Copy `backend/.env.example` to `backend/.env` and set `SMTP_USER`, `SMTP_PASSWORD`
+   and `CONTACT_TO_EMAIL`. `.env` is git-ignored, so never commit it.
+4. Restart the backend.
+
+Reply-To is set to the visitor's address, so pressing **Reply** answers them directly.
+Each visitor can send at most `CONTACT_RATE_LIMIT` messages per hour (default 5).
+
 ## Configuration
 
 | Env var            | Default                 | Purpose                         |

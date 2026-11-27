@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -50,9 +51,13 @@ export class Contact {
           this.feedback.set(res.detail);
           this.form.reset();
         },
-        error: () => {
+        error: (err: HttpErrorResponse) => {
           this.status.set('error');
-          this.feedback.set(`Something went wrong. Please email me directly at ${this.email()}.`);
+          this.feedback.set(
+            err.status === 429
+              ? `You've sent several messages already. Please try again later or email me at ${this.email()}.`
+              : `Something went wrong. Please email me directly at ${this.email()}.`,
+          );
         },
       });
   }

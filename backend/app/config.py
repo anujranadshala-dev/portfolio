@@ -1,7 +1,12 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 BASE_DIR = Path(__file__).resolve().parent
+
+# Local secrets live in backend/.env (git-ignored). On a host, set real env vars instead.
+load_dotenv(BASE_DIR.parent / ".env")
 
 DATA_FILE = BASE_DIR / "data" / "portfolio.json"
 DB_PATH = Path(os.getenv("PORTFOLIO_DB_PATH", BASE_DIR.parent / "messages.db"))
@@ -12,3 +17,13 @@ CORS_ORIGINS = [
     for o in os.getenv("CORS_ORIGINS", "http://localhost:4200").split(",")
     if o.strip()
 ]
+
+# --- Contact form email (SMTP). Leave SMTP_PASSWORD empty to disable sending. ---
+SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
+SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+SMTP_USER = os.getenv("SMTP_USER", "")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+CONTACT_TO_EMAIL = os.getenv("CONTACT_TO_EMAIL", "")
+
+# Max contact messages per visitor (IP) per hour.
+CONTACT_RATE_LIMIT = int(os.getenv("CONTACT_RATE_LIMIT", "5"))
