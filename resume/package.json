@@ -1,0 +1,11 @@
+{
+  "name": "resume",
+  "private": true,
+  "description": "Edit content.js, then `npm run build` to regenerate the Word file and the HTML for the PDF.",
+  "scripts": {
+    "build": "node build-docx.js && node build-html.js"
+  },
+  "dependencies": {
+    "docx": "^9.0.0"
+  }
+}

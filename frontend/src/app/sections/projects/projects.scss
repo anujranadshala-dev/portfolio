@@ -1,0 +1,8 @@
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+.project { display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s; }
+.project:hover { transform: translateY(-4px); border-color: var(--accent); }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+h3 { margin: 0; }
+.links { display: flex; }
+p { color: var(--muted); flex: 1; }
+.more { margin-top: 1.5rem; }

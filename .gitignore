@@ -1,0 +1,16 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+backend/messages.db
+
+# Node / Angular (frontend/.gitignore covers the rest)
+node_modules/
+resume/resume.html
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.env

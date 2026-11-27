@@ -1,0 +1,36 @@
+<section class="section container" id="projects">
+  <h2 class="section-title"><span>04.</span> Projects</h2>
+  <div class="grid">
+    @for (project of visible(); track project.title) {
+      <article class="card project">
+        <div class="top">
+          <h3>{{ project.title }}</h3>
+          <div class="links">
+            @if (project.repoUrl) {
+              <a class="icon-btn" [href]="project.repoUrl" target="_blank" rel="noopener"
+                 [attr.aria-label]="project.title + ' source code'"><app-icon name="github" /></a>
+            }
+            @if (project.liveUrl) {
+              <a class="icon-btn" [href]="project.liveUrl" target="_blank" rel="noopener"
+                 [attr.aria-label]="project.title + ' live demo'"><app-icon name="external" /></a>
+            }
+          </div>
+        </div>
+        <p>{{ project.description }}</p>
+        <div class="chips">
+          @for (t of project.tech; track t) {
+            <span class="chip">{{ t }}</span>
+          }
+        </div>
+      </article>
+    } @empty {
+      <p>Projects coming soon.</p>
+    }
+  </div>
+
+  @if (hiddenCount() > 0 || showAll()) {
+    <button class="btn more" type="button" (click)="showAll.update(v => !v)">
+      {{ showAll() ? 'Show featured only' : 'Show all projects (+' + hiddenCount() + ')' }}
+    </button>
+  }
+</section>

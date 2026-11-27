@@ -1,0 +1,26 @@
+@let data = portfolio.hasValue() ? portfolio.value() : null;
+
+<app-header [name]="data?.profile?.name ?? ''" />
+
+<main>
+  @if (data) {
+    <app-hero [profile]="data.profile" />
+    <app-about [profile]="data.profile" />
+    <app-skills [groups]="data.skills" />
+    <app-experience [items]="data.experience" [education]="data.education" />
+    <app-projects [projects]="data.projects" />
+    <app-contact [email]="data.profile.email" />
+  } @else if (portfolio.error()) {
+    <div class="state container">
+      <h1>Couldn't load the portfolio</h1>
+      <p>The API seems to be unavailable. Is the FastAPI server running on port 8000?</p>
+      <button class="btn btn-primary" type="button" (click)="portfolio.reload()">Try again</button>
+    </div>
+  } @else {
+    <div class="state container" aria-busy="true">
+      <div class="spinner" role="progressbar" aria-label="Loading"></div>
+    </div>
+  }
+</main>
+
+<app-footer [name]="data?.profile?.name ?? ''" />

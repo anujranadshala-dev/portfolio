@@ -1,0 +1,17 @@
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+h3 { margin: 0 0 1rem; }
+ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.level {
+  font-size: 0.75rem;
+  font-family: var(--mono);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  text-transform: capitalize;
+}
+.level[data-level='expert'] { color: var(--accent); }
+.level[data-level='proficient'] { color: var(--accent-2); }
+.level[data-level='familiar'] { color: var(--muted); }
+.level[data-level='learning'] { color: var(--muted); border-style: dashed; }
+.legend { color: var(--muted); font-size: 0.9rem; margin-top: 1rem; }

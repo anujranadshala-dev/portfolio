@@ -1,0 +1,126 @@
+{
+  "profile": {
+    "name": "Anuj Rana",
+    "title": "AI-Driven Frontend Engineer",
+    "tagline": "I build fast, accessible and maintainable web apps with Angular.",
+    "location": "India",
+    "email": "anujranasteam@gmail.com",
+    "years_of_experience": 3,
+    "resume_url": "Anuj-Rana-Resume.pdf",
+    "summary": [
+      "I'm a frontend engineer with 3+ years of professional experience building enterprise web applications with Angular, starting from Angular 13 and keeping up with every major release since: standalone components, Signals and Signal Store, the new control flow and zoneless change detection.",
+      "I care about clean component architecture, performance and developer experience, and I use AI tools like Claude Code every step of the way, from scaffolding and refactoring to writing tests, while reviewing everything they produce. At Amazecoders I led our CI/CD migration from Bamboo to GitHub Actions and introduced Vitest across our main repositories. Before that, at Gladhand Technologies, I built UI for enterprise banking platforms.",
+      "Beyond Angular, I work comfortably with React and Node.js, and I'm currently expanding into backend development with Python and FastAPI. This site's API is built with it."
+    ],
+    "socials": [
+      { "label": "GitHub", "url": "https://github.com/anujranadshala-dev", "icon": "github" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/anuj-rana-dshala", "icon": "linkedin" }
+    ]
+  },
+  "skills": [
+    {
+      "category": "Frontend",
+      "items": [
+        { "name": "Angular (13 → 22)", "level": "expert" },
+        { "name": "TypeScript", "level": "expert" },
+        { "name": "RxJS", "level": "expert" },
+        { "name": "Signals & Signal Store", "level": "expert" },
+        { "name": "Reactive Forms", "level": "expert" },
+        { "name": "HTML & SCSS", "level": "expert" },
+        { "name": "Tailwind CSS & Bootstrap", "level": "proficient" },
+        { "name": "React", "level": "proficient" }
+      ]
+    },
+    {
+      "category": "Backend",
+      "items": [
+        { "name": "Node.js", "level": "proficient" },
+        { "name": "Express.js", "level": "proficient" },
+        { "name": "REST APIs", "level": "proficient" },
+        { "name": "Python", "level": "learning" },
+        { "name": "FastAPI", "level": "learning" }
+      ]
+    },
+    {
+      "category": "DevOps, Tools & AI",
+      "items": [
+        { "name": "GitHub Actions", "level": "proficient" },
+        { "name": "Vitest", "level": "proficient" },
+        { "name": "Git", "level": "expert" },
+        { "name": "AI-assisted dev (Claude Code)", "level": "proficient" },
+        { "name": "Vite & Webpack", "level": "proficient" },
+        { "name": "AWS (S3, EC2, IAM, Lambda…)", "level": "familiar" }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Amazecoders",
+      "role": "Frontend Developer",
+      "start": "Apr 2025",
+      "end": "Jun 2026",
+      "location": null,
+      "highlights": [
+        "Led the CI/CD migration from Bamboo to GitHub Actions, building reusable workflows that automate linting, testing, builds and releases across multiple repositories.",
+        "Upgraded enterprise Angular applications to Angular 21 and adopted Signals and Signal Store for state management.",
+        "Introduced Vitest test suites across the main repositories, giving faster test runs and catching regressions earlier.",
+        "Gained hands-on exposure to AWS (S3, EC2, IAM, CloudWatch, Lambda, SQS, SNS) by supporting deployments alongside senior engineers, and published packages to private registries."
+      ],
+      "tech": ["Angular", "Signal Store", "GitHub Actions", "Vitest", "AWS"]
+    },
+    {
+      "company": "Gladhand Technologies",
+      "role": "Frontend Developer",
+      "start": "Mar 2023",
+      "end": "Mar 2025",
+      "location": null,
+      "highlights": [
+        "Built UI modules and REST API integrations for enterprise banking platforms using Angular, TypeScript, SCSS, Bootstrap and Tailwind CSS.",
+        "Created dynamic multi-step Reactive Forms and handled complex asynchronous flows with RxJS operators.",
+        "Designed a side-by-side PDF comparison tool using a custom vanilla JavaScript diffing algorithm that detects layout, structural and text changes.",
+        "Developed landing-page animations in React with smooth, viewport-triggered sticky components."
+      ],
+      "tech": ["Angular", "TypeScript", "RxJS", "SCSS", "Tailwind CSS", "React"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Developer Portfolio",
+      "description": "This website. An Angular 22 zoneless app using Signals and httpResource, backed by a FastAPI service with a validated contact form and a GitHub Actions CI pipeline. Built with AI-assisted development using Claude Code.",
+      "tech": ["Angular 22", "FastAPI", "Python", "GitHub Actions", "Claude Code"],
+      "repo_url": null,
+      "live_url": null,
+      "featured": true
+    },
+    {
+      "title": "Gated Marketplace (B2B2C)",
+      "description": "Full-stack monorepo with an Express backend, an Angular admin panel and a React client portal, featuring three-tier role-based access control, JWT rotation and deployment on Vercel.",
+      "tech": ["Angular", "React", "Express", "TypeScript"],
+      "repo_url": null,
+      "live_url": null,
+      "featured": true
+    },
+    {
+      "title": "Employee Management Portal",
+      "description": "Modular React UI built with Hooks, React Hook Form and Zod validation, with route-based lazy loading and code-splitting for faster load times.",
+      "tech": ["React", "TypeScript", "Context API", "SCSS"],
+      "repo_url": null,
+      "live_url": null,
+      "featured": true
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Computer Applications (MCA)",
+      "school": "Government College Dharamshala",
+      "start": "2021",
+      "end": "2023"
+    },
+    {
+      "degree": "Bachelor of Computer Applications (BCA)",
+      "school": "Dronacharya PG College of Education, Rait",
+      "start": "2016",
+      "end": "2019"
+    }
+  ]
+}

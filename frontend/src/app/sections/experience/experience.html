@@ -1,0 +1,36 @@
+<section class="section container" id="experience">
+  <h2 class="section-title"><span>03.</span> Experience</h2>
+  <ol class="timeline">
+    @for (job of items(); track job.company + job.start) {
+      <li>
+        <div class="head">
+          <h3>{{ job.role }} <span class="at">&#64; {{ job.company }}</span></h3>
+          <span class="dates">{{ job.start }} – {{ job.end ?? 'Present' }}</span>
+        </div>
+        <ul class="highlights">
+          @for (h of job.highlights; track $index) {
+            <li>{{ h }}</li>
+          }
+        </ul>
+        <div class="chips">
+          @for (t of job.tech; track t) {
+            <span class="chip">{{ t }}</span>
+          }
+        </div>
+      </li>
+    }
+  </ol>
+
+  @if (education().length) {
+    <h3 class="sub">Education</h3>
+    <ul class="education">
+      @for (e of education(); track e.degree) {
+        <li class="card">
+          <strong>{{ e.degree }}</strong>
+          <span>{{ e.school }}</span>
+          <span class="dates">{{ e.start }} – {{ e.end }}</span>
+        </li>
+      }
+    </ul>
+  }
+</section>

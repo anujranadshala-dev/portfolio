@@ -1,0 +1,22 @@
+<section class="section container" id="skills">
+  <h2 class="section-title"><span>02.</span> Skills</h2>
+  <div class="grid">
+    @for (group of groups(); track group.category) {
+      <article class="card">
+        <h3>{{ group.category }}</h3>
+        <ul>
+          @for (skill of group.items; track skill.name) {
+            <li>
+              <span>{{ skill.name }}</span>
+              <span class="level" [attr.data-level]="skill.level">{{ skill.level }}</span>
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+  <p class="legend">
+    "Familiar" means I've used it on real projects with support from teammates.
+    "Learning" means I'm actively studying it right now.
+  </p>
+</section>

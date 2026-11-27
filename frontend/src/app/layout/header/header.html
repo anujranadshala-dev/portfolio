@@ -1,0 +1,22 @@
+<header class="header">
+  <div class="container bar">
+    <a class="brand" href="#top">{{ name() || 'Portfolio' }}<span class="dot">.</span></a>
+
+    <nav id="site-nav" class="nav" [class.open]="menuOpen()" aria-label="Main">
+      @for (link of links; track link.href) {
+        <a [href]="link.href" (click)="menuOpen.set(false)">{{ link.label }}</a>
+      }
+    </nav>
+
+    <div class="actions">
+      <button class="icon-btn" type="button" (click)="theme.toggle()"
+              [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'">
+        <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" />
+      </button>
+      <button class="icon-btn menu-btn" type="button" (click)="menuOpen.update(o => !o)"
+              aria-controls="site-nav" [attr.aria-expanded]="menuOpen()" aria-label="Toggle menu">
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </div>
+</header>
