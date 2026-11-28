@@ -5,9 +5,14 @@ const c = require('./content');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const list = (items) => `<ul>${items.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`;
 
-const contact = c.contact
-  .map((i) => (i.url ? `<a href="${i.url}">${esc(i.text)}</a>` : `<span>${esc(i.text)}</span>`))
-  .join('<span class="sep">•</span>');
+const contact = c.contactLines
+  .map(
+    (items) =>
+      `<div>${items
+        .map((i) => (i.url ? `<a href="${i.url}">${esc(i.text)}</a>` : `<span>${esc(i.text)}</span>`))
+        .join('<span class="sep">•</span>')}</div>`,
+  )
+  .join('');
 
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Anuj Rana - Resume</title>

@@ -39,21 +39,31 @@ const titleLine = (left, rightText) =>
     children: [...left, run('\t' + rightText, { color: GREY, size: 19 })],
   });
 
-const contactRuns = [];
-c.contact.forEach((item, i) => {
-  if (i) contactRuns.push(run('  •  ', { color: GREY, size: 19 }));
-  const r = run(item.text, { color: BLUE, size: 19 });
-  contactRuns.push(item.url ? new ExternalHyperlink({ link: item.url, children: [r] }) : r);
-});
+const contactRuns = (items) => {
+  const runs = [];
+  items.forEach((item, i) => {
+    if (i) runs.push(run('  •  ', { color: GREY, size: 19 }));
+    const r = run(item.text, { color: item.url ? BLUE : DARK, size: 19 });
+    runs.push(item.url ? new ExternalHyperlink({ link: item.url, children: [r] }) : r);
+  });
+  return runs;
+};
+const lastLine = c.contactLines.length - 1;
+const contactParagraphs = c.contactLines.map(
+  (items, i) =>
+    new Paragraph({
+      spacing: { after: i === lastLine ? 80 : 20 },
+      ...(i === lastLine && {
+        border: { bottom: { style: BorderStyle.SINGLE, size: 18, color: DARK, space: 4 } },
+      }),
+      children: contactRuns(items),
+    }),
+);
 
 const children = [
   new Paragraph({ spacing: { after: 40 }, children: [run(c.name, { bold: true, size: 44 })] }),
   new Paragraph({ spacing: { after: 40 }, children: [run(c.headline, { bold: true, size: 23, color: BLUE })] }),
-  new Paragraph({
-    spacing: { after: 80 },
-    border: { bottom: { style: BorderStyle.SINGLE, size: 18, color: DARK, space: 4 } },
-    children: contactRuns,
-  }),
+  ...contactParagraphs,
 
   sectionHeading('PROFESSIONAL SUMMARY'),
   new Paragraph({ spacing: { after: 40 }, children: [run(c.summary)] }),

@@ -88,8 +88,8 @@
       "title": "Developer Portfolio",
       "description": "This website. An Angular 22 zoneless app using Signals and httpResource, backed by a FastAPI service with a validated contact form and a GitHub Actions CI pipeline. Built with AI-assisted development using Claude Code.",
       "tech": ["Angular 22", "FastAPI", "Python", "GitHub Actions", "Claude Code"],
-      "repo_url": null,
-      "live_url": null,
+      "repo_url": "https://github.com/anujranadshala-dev/portfolio",
+      "live_url": "https://anuj-rana-dev.vercel.app",
       "featured": true
     },
     {

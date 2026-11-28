@@ -1,13 +1,19 @@
 module.exports = {
   name: 'ANUJ RANA',
   headline: 'AI-Driven Frontend Engineer | Angular, TypeScript, RxJS & GitHub Actions',
-  contact: [
-    { text: 'anujranadshala@gmail.com', url: 'mailto:anujranadshala@gmail.com' },
-    { text: 'linkedin.com/in/anuj-rana-dshala', url: 'https://www.linkedin.com/in/anuj-rana-dshala' },
-    { text: 'github.com/anujranadshala-dev', url: 'https://github.com/anujranadshala-dev' },
-    // Phone is kept out of the public repo. Add it only for copies you send directly:
-    //   RESUME_PHONE="+91 xxxxxxxxxx" npm run build
-    ...(process.env.RESUME_PHONE ? [{ text: process.env.RESUME_PHONE }] : []),
+  // Two fixed lines so no URL ever wraps mid-word.
+  contactLines: [
+    [
+      { text: 'anujranadshala@gmail.com', url: 'mailto:anujranadshala@gmail.com' },
+      { text: 'Portfolio: anuj-rana-dev.vercel.app', url: 'https://anuj-rana-dev.vercel.app' },
+      // Phone is kept out of the public repo. Add it only for copies you send directly:
+      //   RESUME_PHONE="+91 xxxxxxxxxx" npm run build
+      ...(process.env.RESUME_PHONE ? [{ text: process.env.RESUME_PHONE }] : []),
+    ],
+    [
+      { text: 'linkedin.com/in/anuj-rana-dshala', url: 'https://www.linkedin.com/in/anuj-rana-dshala' },
+      { text: 'github.com/anujranadshala-dev', url: 'https://github.com/anujranadshala-dev' },
+    ],
   ],
   summary:
     'AI-driven frontend engineer with 3+ years of experience building enterprise Angular applications, ' +
@@ -50,7 +56,7 @@ module.exports = {
       title: 'Gated Marketplace (B2B2C Monorepo)',
       tech: 'Angular | React.js | Express | TypeScript',
       bullets: [
-        'Full-stack monorepo with an Express backend, an Angular admin panel and a React client portal, featuring three-tier role-based access control, JWT rotation and deployment on Vercel.',
+        'Express backend, Angular admin panel and React client portal; three-tier RBAC, JWT rotation, Vercel deploy.',
       ],
     },
     {
