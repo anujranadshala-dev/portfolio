@@ -2,7 +2,7 @@ module.exports = {
   name: 'ANUJ RANA',
   headline: 'AI-Driven Frontend Engineer | Angular, TypeScript, RxJS & GitHub Actions',
   contact: [
-    { text: 'anujranasteam@gmail.com', url: 'mailto:anujranasteam@gmail.com' },
+    { text: 'anujranadshala@gmail.com', url: 'mailto:anujranadshala@gmail.com' },
     { text: 'linkedin.com/in/anuj-rana-dshala', url: 'https://www.linkedin.com/in/anuj-rana-dshala' },
     { text: 'github.com/anujranadshala-dev', url: 'https://github.com/anujranadshala-dev' },
     // Phone is kept out of the public repo. Add it only for copies you send directly:
