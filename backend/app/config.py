@@ -23,7 +23,8 @@ SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
 SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
 SMTP_STARTTLS = os.getenv("SMTP_STARTTLS", "true").lower() != "false"  # false only for local test servers
 SMTP_USER = os.getenv("SMTP_USER", "")
-SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+# Google shows app passwords as "abcd efgh ijkl mnop"; the spaces are only for display.
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "").replace(" ", "")
 CONTACT_TO_EMAIL = os.getenv("CONTACT_TO_EMAIL", "")
 
 # Max contact messages per visitor (IP) per hour.

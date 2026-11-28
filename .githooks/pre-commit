@@ -22,9 +22,14 @@ fi
 
 # 3. Your actual SMTP password, read from backend/.env at check time (never stored here).
 if [ -f backend/.env ]; then
-  pw=$(grep -E '^SMTP_PASSWORD=' backend/.env | cut -d= -f2- | tr -d ' \r')
-  if [ -n "$pw" ] && git diff --cached | grep -qF "$pw"; then
-    echo "BLOCKED: your SMTP password from backend/.env appears in the staged changes." ; fail=1
+  raw=$(grep -E '^SMTP_PASSWORD=' backend/.env | cut -d= -f2- | tr -d '\r')
+  compact=$(printf '%s' "$raw" | tr -d ' ')
+  if [ -n "$compact" ]; then
+    # Check the value as written AND without spaces.
+    staged_text=$(git diff --cached)
+    if printf '%s' "$staged_text" | grep -qF -e "$raw" -e "$compact"; then
+      echo "BLOCKED: your SMTP password from backend/.env appears in the staged changes." ; fail=1
+    fi
   fi
 fi
 
