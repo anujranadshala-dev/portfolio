@@ -1,16 +1,30 @@
 # Python
 backend/.venv/
+.venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
-backend/messages.db
+
+# Data: contact messages contain visitors' personal info
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets: never commit real env files (only the empty template)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Resume build output (private copies may include phone number)
+resume/resume.html
+resume/private*
 
 # Node / Angular (frontend/.gitignore covers the rest)
 node_modules/
-resume/resume.html
 
 # Editors / OS
 .DS_Store
 Thumbs.db
-.env

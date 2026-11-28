@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Blocks commits that would leak secrets. Enabled with: git config core.hooksPath .githooks
+set -u
+fail=0
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+
+# 1. Real env files, keys and databases must never be committed.
+for f in $staged; do
+  case "$f" in
+    *.env.example) ;;
+    *.env|*.env.*|*.pem|*.key|*.db|*.sqlite|*.sqlite3)
+      echo "BLOCKED: '$f' looks like a secret or private data file." ; fail=1 ;;
+  esac
+done
+
+# 2. Lines that assign a non-empty value to a password/secret/token/key.
+if git diff --cached -U0 -- . ':(exclude)*.env.example' \
+   | grep -E '^\+' | grep -iE '(password|secret|token|api_key)[A-Z_]*[[:space:]]*[=:][[:space:]]*["'"'"']?[A-Za-z0-9/+_-]{8,}' \
+   | grep -vE 'os\.getenv|process\.env|config\.|monkeypatch|example' ; then
+  echo "BLOCKED: a staged line above seems to contain a password/secret value." ; fail=1
+fi
+
+# 3. Your actual SMTP password, read from backend/.env at check time (never stored here).
+if [ -f backend/.env ]; then
+  pw=$(grep -E '^SMTP_PASSWORD=' backend/.env | cut -d= -f2- | tr -d ' \r')
+  if [ -n "$pw" ] && git diff --cached | grep -qF "$pw"; then
+    echo "BLOCKED: your SMTP password from backend/.env appears in the staged changes." ; fail=1
+  fi
+fi
+
+if [ "$fail" -ne 0 ]; then
+  echo "Commit aborted. Unstage the file (git restore --staged <file>) or remove the secret."
+  exit 1
+fi
