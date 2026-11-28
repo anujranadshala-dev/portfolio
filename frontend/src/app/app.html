@@ -7,7 +7,7 @@
     <app-hero [profile]="data.profile" />
     <app-about [profile]="data.profile" />
     <app-skills [groups]="data.skills" />
-    <app-experience [items]="data.experience" [education]="data.education" />
+    <app-experience [items]="data.experience" [education]="data.education ?? []" />
     <app-projects [projects]="data.projects" />
     <app-contact [email]="data.profile.email" />
   } @else if (portfolio.error()) {

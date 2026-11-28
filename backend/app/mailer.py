@@ -42,8 +42,10 @@ def send_contact_email(name: str, email: str, subject: str, message: str) -> Non
     msg = build_contact_email(name, email, subject, message)
     try:
         with smtplib.SMTP(config.SMTP_HOST, config.SMTP_PORT, timeout=15) as smtp:
+            smtp.ehlo()
             if config.SMTP_STARTTLS:
                 smtp.starttls(context=ssl.create_default_context())
+                smtp.ehlo()  # features must be re-read after switching to TLS
             if smtp.has_extn("auth"):  # Gmail always requires login; local test servers don't
                 smtp.login(config.SMTP_USER, config.SMTP_PASSWORD)
             smtp.send_message(msg)

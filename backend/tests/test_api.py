@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -78,6 +80,54 @@ def test_email_headers_are_safe(monkeypatch):
     assert "\n" not in msg["Subject"]
     assert msg["Reply-To"] == "eve@example.com"
     assert msg["From"] == "me@gmail.com"
+
+
+class FakeGmail:
+    """Mimics smtplib.SMTP talking to Gmail: AUTH only advertised after EHLO over TLS."""
+
+    calls: ClassVar[list[str]] = []
+
+    def __init__(self, *args, **kwargs):
+        self.features: dict = {}
+        self.tls = False
+        FakeGmail.calls = []
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def ehlo(self):
+        FakeGmail.calls.append("ehlo")
+        self.features = {"auth": "LOGIN PLAIN"} if self.tls else {"starttls": ""}
+
+    def starttls(self, context=None):
+        FakeGmail.calls.append("starttls")
+        self.tls, self.features = True, {}  # like smtplib: features reset after TLS
+
+    def has_extn(self, name):
+        return name in self.features
+
+    def login(self, user, password):
+        FakeGmail.calls.append("login")
+
+    def send_message(self, msg):
+        if "login" not in FakeGmail.calls:
+            raise AssertionError("530 Authentication Required")
+        FakeGmail.calls.append("send")
+
+
+def test_send_logs_in_to_gmail_before_sending(monkeypatch):
+    from app import mailer
+
+    monkeypatch.setattr("app.config.SMTP_USER", "me@gmail.com")
+    monkeypatch.setattr("app.config.SMTP_PASSWORD", "abcdabcdabcdabcd")
+    monkeypatch.setattr("app.config.CONTACT_TO_EMAIL", "me@gmail.com")
+    monkeypatch.setattr("app.config.SMTP_STARTTLS", True)
+    monkeypatch.setattr("smtplib.SMTP", FakeGmail)
+    mailer.send_contact_email("Jane", "jane@example.com", "Hi", "Hello there")
+    assert FakeGmail.calls == ["ehlo", "starttls", "ehlo", "login", "send"]
 
 
 def test_send_skipped_when_not_configured(monkeypatch):
