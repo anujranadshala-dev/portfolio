@@ -34,21 +34,21 @@ def build_contact_email(name: str, email: str, subject: str, message: str) -> Em
     return msg
 
 
+class EmailNotConfiguredError(RuntimeError):
+    pass
+
+
 def send_contact_email(name: str, email: str, subject: str, message: str) -> None:
-    """Runs as a background task: never raises, only logs."""
+    """Send the message to your inbox. Raises on any failure: the email is the only record."""
     if not email_enabled():
-        log.warning("Email not configured (see backend/.env.example); message saved to DB only.")
-        return
+        raise EmailNotConfiguredError("SMTP settings missing (see backend/.env.example)")
     msg = build_contact_email(name, email, subject, message)
-    try:
-        with smtplib.SMTP(config.SMTP_HOST, config.SMTP_PORT, timeout=15) as smtp:
-            smtp.ehlo()
-            if config.SMTP_STARTTLS:
-                smtp.starttls(context=ssl.create_default_context())
-                smtp.ehlo()  # features must be re-read after switching to TLS
-            if smtp.has_extn("auth"):  # Gmail always requires login; local test servers don't
-                smtp.login(config.SMTP_USER, config.SMTP_PASSWORD)
-            smtp.send_message(msg)
-        log.info("Contact email sent to %s", config.CONTACT_TO_EMAIL)
-    except Exception:
-        log.exception("Failed to send contact email (message is still saved in the DB)")
+    with smtplib.SMTP(config.SMTP_HOST, config.SMTP_PORT, timeout=15) as smtp:
+        smtp.ehlo()
+        if config.SMTP_STARTTLS:
+            smtp.starttls(context=ssl.create_default_context())
+            smtp.ehlo()  # features must be re-read after switching to TLS
+        if smtp.has_extn("auth"):  # Gmail always requires login; local test servers don't
+            smtp.login(config.SMTP_USER, config.SMTP_PASSWORD)
+        smtp.send_message(msg)
+    log.info("Contact email sent to %s", config.CONTACT_TO_EMAIL)

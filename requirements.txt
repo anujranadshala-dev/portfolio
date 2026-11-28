@@ -1,0 +1,5 @@
+# Dependencies for the Vercel function (api/index.py).
+# Keep in sync with backend/requirements.txt (which adds dev-server extras for local use).
+fastapi>=0.120
+email-validator>=2.0
+python-dotenv>=1.0

@@ -14,8 +14,10 @@ portfolio/
 ├── backend/               FastAPI app
 │   ├── app/data/portfolio.json   ← ALL site content lives here
 │   ├── app/routers/       /api/portfolio, /api/projects, /api/contact
-│   ├── app/db.py          contact messages stored in SQLite
+│   ├── app/mailer.py      contact form → email to you (Gmail SMTP)
 │   └── tests/             pytest
+├── api/index.py           Vercel entrypoint (wraps backend FastAPI app)
+├── vercel.json            Vercel build + /api rewrite config
 ├── resume/                Resume source (content.js) + generated Word/PDF
 └── .github/workflows/ci.yml      lint + test + build on every push/PR
 ```
@@ -64,7 +66,7 @@ It is validated by the Pydantic models in `backend/app/models.py`, and the API r
 | ------ | ---------------------------- | ------------------------------------ |
 | GET    | `/api/portfolio`             | All site content in one request      |
 | GET    | `/api/projects?featured=true`| Projects, optionally filtered        |
-| POST   | `/api/contact`               | Validated contact form → SQLite      |
+| POST   | `/api/contact`               | Validated contact form → your inbox  |
 | GET    | `/api/health`                | Health check                         |
 
 Interactive docs: http://localhost:8000/docs
@@ -82,8 +84,8 @@ cd frontend && npx ng test --watch=false
 
 ## Contact form email
 
-Every contact message is saved to SQLite **and** emailed to you through Gmail SMTP. Email is
-skipped if no password is set, and the message is still saved.
+Every contact message is emailed to you through Gmail SMTP. Nothing is stored: the email is the
+only record. If sending fails, the visitor sees an error asking them to email you directly.
 
 1. Turn on **2-Step Verification** for your Google account.
 2. Create an **App Password**: https://myaccount.google.com/apppasswords
@@ -94,9 +96,21 @@ skipped if no password is set, and the message is still saved.
 Reply-To is set to the visitor's address, so pressing **Reply** answers them directly.
 Each visitor can send at most `CONTACT_RATE_LIMIT` messages per hour (default 5).
 
+## Deploy (Vercel)
+
+One Vercel project serves both: the Angular build as static files and FastAPI as a
+serverless function at `/api/*` (see `vercel.json` and `api/index.py`).
+
+1. Push to GitHub, then in Vercel: **Add New… → Project → Import** this repo. Keep the
+   root directory as `./`; `vercel.json` already sets the build.
+2. **Settings → Environment Variables**: add `SMTP_USER`, `SMTP_PASSWORD` and
+   `CONTACT_TO_EMAIL` (same as your local `.env`). Never commit these.
+3. Deploy. Every push to `main` redeploys automatically.
+
+Root `requirements.txt` lists the function's Python deps. Keep it in sync with `backend/requirements.txt`.
+
 ## Configuration
 
 | Env var            | Default                 | Purpose                         |
 | ------------------ | ----------------------- | ------------------------------- |
 | `CORS_ORIGINS`     | `http://localhost:4200` | Comma-separated allowed origins |
-| `PORTFOLIO_DB_PATH`| `backend/messages.db`   | SQLite file for contact messages|

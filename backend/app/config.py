@@ -9,7 +9,6 @@ BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR.parent / ".env")
 
 DATA_FILE = BASE_DIR / "data" / "portfolio.json"
-DB_PATH = Path(os.getenv("PORTFOLIO_DB_PATH", BASE_DIR.parent / "messages.db"))
 
 # Comma-separated list of origins allowed to call the API from a browser.
 CORS_ORIGINS = [
@@ -18,7 +17,7 @@ CORS_ORIGINS = [
     if o.strip()
 ]
 
-# --- Contact form email (SMTP). Leave SMTP_PASSWORD empty to disable sending. ---
+# --- Contact form email (SMTP). The form returns an error until these are set. ---
 SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
 SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
 SMTP_STARTTLS = os.getenv("SMTP_STARTTLS", "true").lower() != "false"  # false only for local test servers
@@ -27,5 +26,6 @@ SMTP_USER = os.getenv("SMTP_USER", "")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "").replace(" ", "")
 CONTACT_TO_EMAIL = os.getenv("CONTACT_TO_EMAIL", "")
 
-# Max contact messages per visitor (IP) per hour.
+# Max contact messages per visitor (IP) per hour. Best-effort on serverless hosts:
+# each new instance starts with a fresh count.
 CONTACT_RATE_LIMIT = int(os.getenv("CONTACT_RATE_LIMIT", "5"))

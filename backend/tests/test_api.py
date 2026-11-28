@@ -17,8 +17,7 @@ def sent(monkeypatch):
 
 
 @pytest.fixture
-def client(tmp_path, monkeypatch, sent):
-    monkeypatch.setattr("app.db.DB_PATH", tmp_path / "test.db")
+def client(sent):
     from app.main import app
     from app.routers import contact
 
@@ -60,6 +59,25 @@ def test_contact_validation(client, sent):
     res = client.post("/api/contact", json={"name": "J", "email": "bad", "message": "hi"})
     assert res.status_code == 422
     assert sent == []
+
+
+def test_contact_email_failure_is_reported(client, monkeypatch):
+    def boom(*args):
+        raise OSError("SMTP down")
+
+    monkeypatch.setattr("app.routers.contact.send_contact_email", boom)
+    res = client.post("/api/contact", json=VALID)
+    assert res.status_code == 503
+    assert "email me directly" in res.json()["detail"]
+
+
+def test_rate_limit_uses_forwarded_ip(client, monkeypatch):
+    monkeypatch.setattr("app.config.CONTACT_RATE_LIMIT", 1)
+    a = {"X-Forwarded-For": "1.1.1.1, 10.0.0.1"}
+    b = {"X-Forwarded-For": "2.2.2.2, 10.0.0.1"}
+    assert client.post("/api/contact", json=VALID, headers=a).status_code == 201
+    assert client.post("/api/contact", json=VALID, headers=a).status_code == 429
+    assert client.post("/api/contact", json=VALID, headers=b).status_code == 201
 
 
 def test_contact_rate_limit(client, monkeypatch):
@@ -130,9 +148,10 @@ def test_send_logs_in_to_gmail_before_sending(monkeypatch):
     assert FakeGmail.calls == ["ehlo", "starttls", "ehlo", "login", "send"]
 
 
-def test_send_skipped_when_not_configured(monkeypatch):
+def test_send_fails_loudly_when_not_configured(monkeypatch):
     from app import mailer
 
     monkeypatch.setattr("app.config.SMTP_PASSWORD", "")
     monkeypatch.setattr("smtplib.SMTP", lambda *a, **k: pytest.fail("should not connect"))
-    mailer.send_contact_email("Jane", "jane@example.com", "", "Hello there")
+    with pytest.raises(mailer.EmailNotConfiguredError):
+        mailer.send_contact_email("Jane", "jane@example.com", "", "Hello there")
