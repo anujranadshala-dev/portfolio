@@ -1,6 +1,6 @@
 module.exports = {
   name: 'ANUJ RANA',
-  headline: 'AI-Driven Frontend Engineer | Angular, TypeScript, RxJS & GitHub Actions',
+  headline: 'AI-Native Frontend Engineer | Angular, TypeScript, RxJS & GitHub Actions',
   // Two fixed lines so no URL ever wraps mid-word.
   contactLines: [
     [
@@ -16,10 +16,11 @@ module.exports = {
     ],
   ],
   summary:
-    'AI-driven frontend engineer with 3+ years of experience building enterprise Angular applications, ' +
-    'from v13 to the latest releases (Signals, Signal Store, zoneless), using AI tools like Claude Code ' +
-    'to ship faster. I care about clean architecture, performance and accessibility. Comfortable with React.js and ' +
-    'Node.js; learning Python and FastAPI.',
+    'AI-native frontend engineer with 3+ years of experience building enterprise Angular applications, from v13 ' +
+    'to the latest releases (Signals, Signal Store, zoneless). I work agentically with Claude Code across the whole ' +
+    'cycle: planning features, generating and refactoring code, writing tests and reviewing changes, while I own ' +
+    'the architecture and verify every change. That lets me ship faster without lowering quality. I care about clean ' +
+    'architecture, performance and accessibility. Comfortable with React.js and Node.js; learning Python and FastAPI.',
   experience: [
     {
       role: 'Frontend Developer',
@@ -46,6 +47,19 @@ module.exports = {
   ],
   projects: [
     {
+      title: 'Myntra Clone: Full-stack E-commerce with an AI Shopping Assistant',
+      tech: 'React 19 | TypeScript | Node.js | Express | MongoDB Atlas | Gemini API | Razorpay | Playwright',
+      links: [
+        { text: 'Live: myntra-e-commerce-amber.vercel.app', url: 'https://myntra-e-commerce-amber.vercel.app' },
+        { text: 'Code: github.com/anujranadshala-dev/myntra-e-commerce', url: 'https://github.com/anujranadshala-dev/myntra-e-commerce' },
+      ],
+      bullets: [
+        'Built "Myra", a Gemini shopping assistant that searches products, tracks orders and fills the bag through tool calling over the store’s APIs, with hybrid vector + keyword retrieval (Atlas Vector Search), streamed answers (SSE) and live LLM evals.',
+        'Checkout that can’t oversell: stock reserved in MongoDB multi-document transactions; Razorpay payments with HMAC-verified webhooks and idempotency keys.',
+        'JWT auth with rotating refresh cookies and reuse detection, Sign in with Google and RBAC; 147 API tests, 18 Playwright E2E tests with axe accessibility audits, GitHub Actions CI; deployed on Vercel, Render and Atlas.',
+      ],
+    },
+    {
       title: 'Developer Portfolio',
       tech: 'Angular 22 | FastAPI | Python | GitHub Actions | Claude Code',
       bullets: [
@@ -68,11 +82,11 @@ module.exports = {
     },
   ],
   skills: [
-    ['Frontend', 'Angular (13–22), TypeScript, JavaScript (ES6+), RxJS, Angular Signals / Signal Store, Reactive Forms, React.js, HTML5, SCSS, Tailwind CSS, Bootstrap'],
-    ['Backend', 'Node.js, Express.js, RESTful APIs; currently learning Python and FastAPI'],
-    ['DevOps & Tools', 'GitHub Actions (CI/CD), Vitest, Git, Vite, Webpack, Postman'],
-    ['AI Tools', 'Claude Code for AI-assisted scaffolding, refactoring, writing tests and code review'],
-    ['Cloud', 'AWS, basic hands-on exposure (S3, EC2, IAM, CloudWatch, Lambda, SQS, SNS)'],
+    ['Frontend', 'Angular (13–22), TypeScript, JavaScript (ES6+), RxJS, Angular Signals / Signal Store, Reactive Forms, React.js, Redux Toolkit / RTK Query, HTML5, SCSS, Tailwind CSS, Bootstrap'],
+    ['Backend', 'Node.js, Express.js, RESTful APIs, MongoDB / Mongoose, JWT auth; learning Python and FastAPI'],
+    ['DevOps & Tools', 'GitHub Actions (CI/CD), Vitest, Playwright, Git, Vite, Webpack, Postman, Vercel, Render'],
+    ['AI Tools', 'Claude Code (scaffolding, refactoring, tests, code review); Gemini API (tool calling, embeddings)'],
+    ['Cloud', 'AWS, basic hands-on exposure (S3, EC2, IAM, CloudWatch, Lambda, SQS, SNS); MongoDB Atlas'],
   ],
   education: [
     { degree: 'Master of Computer Applications (MCA)', school: 'Government College Dharamshala', dates: 'June 2021 – July 2023' },

@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Anuj Rana",
-    "title": "AI-Driven Frontend Engineer",
+    "title": "AI-Native Frontend Engineer",
     "tagline": "I build fast, accessible and maintainable web apps with Angular.",
     "location": "India",
     "email": "anujranadshala@gmail.com",
@@ -9,8 +9,9 @@
     "resume_url": "Anuj-Rana-Resume.pdf",
     "summary": [
       "I'm a frontend engineer with 3+ years of professional experience building enterprise web applications with Angular, starting from Angular 13 and keeping up with every major release since: standalone components, Signals and Signal Store, the new control flow and zoneless change detection.",
-      "I care about clean component architecture, performance and developer experience, and I use AI tools like Claude Code every step of the way, from scaffolding and refactoring to writing tests, while reviewing everything they produce. At Amazecoders I led our CI/CD migration from Bamboo to GitHub Actions and introduced Vitest across our main repositories. Before that, at Gladhand Technologies, I built UI for enterprise banking platforms.",
-      "Beyond Angular, I work comfortably with React and Node.js, and I'm currently expanding into backend development with Python and FastAPI. This site's API is built with it."
+      "I work agentically with Claude Code across the whole cycle: planning features, generating and refactoring code, writing tests and reviewing changes, while I own the architecture and verify every change. That lets me ship faster without lowering quality.",
+      "I care about clean component architecture, performance and accessibility. At Amazecoders I led our CI/CD migration from Bamboo to GitHub Actions and introduced Vitest across our main repositories. Before that, at Gladhand Technologies, I built UI for enterprise banking platforms.",
+      "Beyond Angular, I work comfortably with React and Node.js. I recently built a full-stack MERN e-commerce app with a Gemini-powered shopping assistant, and I'm currently expanding into backend development with Python and FastAPI. This site's API is built with it."
     ],
     "socials": [
       { "label": "GitHub", "url": "https://github.com/anujranadshala-dev", "icon": "github" },
@@ -28,7 +29,8 @@
         { "name": "Reactive Forms", "level": "expert" },
         { "name": "HTML & SCSS", "level": "expert" },
         { "name": "Tailwind CSS & Bootstrap", "level": "proficient" },
-        { "name": "React", "level": "proficient" }
+        { "name": "React", "level": "proficient" },
+        { "name": "Redux Toolkit / RTK Query", "level": "proficient" }
       ]
     },
     {
@@ -37,6 +39,8 @@
         { "name": "Node.js", "level": "proficient" },
         { "name": "Express.js", "level": "proficient" },
         { "name": "REST APIs", "level": "proficient" },
+        { "name": "MongoDB / Mongoose", "level": "proficient" },
+        { "name": "JWT auth", "level": "proficient" },
         { "name": "Python", "level": "learning" },
         { "name": "FastAPI", "level": "learning" }
       ]
@@ -46,9 +50,13 @@
       "items": [
         { "name": "GitHub Actions", "level": "proficient" },
         { "name": "Vitest", "level": "proficient" },
+        { "name": "Playwright", "level": "proficient" },
         { "name": "Git", "level": "expert" },
-        { "name": "AI-assisted dev (Claude Code)", "level": "proficient" },
+        { "name": "Agentic dev (Claude Code)", "level": "proficient" },
+        { "name": "Gemini API (tool calling, embeddings)", "level": "proficient" },
         { "name": "Vite & Webpack", "level": "proficient" },
+        { "name": "Vercel & Render", "level": "proficient" },
+        { "name": "MongoDB Atlas", "level": "proficient" },
         { "name": "AWS (S3, EC2, IAM, Lambda…)", "level": "familiar" }
       ]
     }
@@ -85,6 +93,14 @@
   ],
   "projects": [
     {
+      "title": "Myntra Clone: E-commerce with an AI Shopping Assistant",
+      "description": "Full-stack store with \"Myra\", a Gemini assistant that searches products, tracks orders and fills the bag through tool calling, using hybrid vector + keyword search (Atlas Vector Search) and streamed answers. Checkout can't oversell: stock is reserved in MongoDB transactions, with HMAC-verified Razorpay webhooks. JWT auth with rotating refresh tokens, Google sign-in and RBAC; 147 API tests and 18 Playwright E2E tests with accessibility audits in CI.",
+      "tech": ["React 19", "TypeScript", "Node.js", "Express", "MongoDB Atlas", "Gemini API", "Razorpay", "Playwright"],
+      "repo_url": "https://github.com/anujranadshala-dev/myntra-e-commerce",
+      "live_url": "https://myntra-e-commerce-amber.vercel.app",
+      "featured": true
+    },
+    {
       "title": "Developer Portfolio",
       "description": "This website. An Angular 22 zoneless app using Signals and httpResource, backed by a FastAPI service with a validated contact form and a GitHub Actions CI pipeline. Built with AI-assisted development using Claude Code.",
       "tech": ["Angular 22", "FastAPI", "Python", "GitHub Actions", "Claude Code"],
@@ -106,7 +122,7 @@
       "tech": ["React", "TypeScript", "Context API", "SCSS"],
       "repo_url": null,
       "live_url": null,
-      "featured": true
+      "featured": false
     }
   ],
   "education": [

@@ -78,6 +78,9 @@ const children = [
   ...c.projects.flatMap((p) => [
     new Paragraph({ spacing: { before: 100, after: 0 }, keepNext: true, children: [run(p.title, { bold: true })] }),
     new Paragraph({ spacing: { after: 30 }, keepNext: true, children: [run(p.tech, { color: GREY, size: 19 })] }),
+    ...(p.links
+      ? [new Paragraph({ spacing: { after: 30 }, keepNext: true, children: contactRuns(p.links) })]
+      : []),
     ...p.bullets.map(bullet),
   ]),
 
