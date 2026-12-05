@@ -1,18 +1,16 @@
 module.exports = {
   name: 'ANUJ RANA',
   headline: 'AI-Native Frontend Engineer | Angular, TypeScript, RxJS & GitHub Actions',
-  // Two fixed lines so no URL ever wraps mid-word.
+  // One line with icons. `icon` is used by the HTML/PDF build; Word shows text only.
   contactLines: [
     [
-      { text: 'anujranadshala@gmail.com', url: 'mailto:anujranadshala@gmail.com' },
-      { text: 'Portfolio: anuj-rana-dev.vercel.app', url: 'https://anuj-rana-dev.vercel.app' },
+      { icon: 'mail', text: 'anujranadshala@gmail.com', url: 'mailto:anujranadshala@gmail.com' },
       // Phone is kept out of the public repo. Add it only for copies you send directly:
       //   RESUME_PHONE="+91 xxxxxxxxxx" npm run build
-      ...(process.env.RESUME_PHONE ? [{ text: process.env.RESUME_PHONE }] : []),
-    ],
-    [
-      { text: 'linkedin.com/in/anuj-rana-dshala', url: 'https://www.linkedin.com/in/anuj-rana-dshala' },
-      { text: 'github.com/anujranadshala-dev', url: 'https://github.com/anujranadshala-dev' },
+      ...(process.env.RESUME_PHONE ? [{ icon: 'phone', text: process.env.RESUME_PHONE }] : []),
+      { icon: 'globe', text: 'anuj-rana-dev.vercel.app', url: 'https://anuj-rana-dev.vercel.app' },
+      { icon: 'linkedin', text: 'in/anuj-rana-dshala', url: 'https://www.linkedin.com/in/anuj-rana-dshala' },
+      { icon: 'github', text: 'anujranadshala-dev', url: 'https://github.com/anujranadshala-dev' },
     ],
   ],
   summary:
