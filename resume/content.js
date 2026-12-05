@@ -52,6 +52,7 @@ module.exports = {
       links: [
         { text: 'Live: myntra-e-commerce-amber.vercel.app', url: 'https://myntra-e-commerce-amber.vercel.app' },
         { text: 'Code: github.com/anujranadshala-dev/myntra-e-commerce', url: 'https://github.com/anujranadshala-dev/myntra-e-commerce' },
+        { text: 'API docs', url: 'https://myntra-api-hk37.onrender.com/api/docs/' },
       ],
       bullets: [
         'Built "Myra", a Gemini shopping assistant that searches products, tracks orders and fills the bag through tool calling over the store’s APIs, with hybrid vector + keyword retrieval (Atlas Vector Search), streamed answers (SSE) and live LLM evals.',
@@ -83,9 +84,9 @@ module.exports = {
   ],
   skills: [
     ['Frontend', 'Angular (13–22), TypeScript, JavaScript (ES6+), RxJS, Angular Signals / Signal Store, Reactive Forms, React.js, Redux Toolkit / RTK Query, HTML5, SCSS, Tailwind CSS, Bootstrap'],
-    ['Backend', 'Node.js, Express.js, RESTful APIs, MongoDB / Mongoose, JWT auth; learning Python and FastAPI'],
+    ['Backend', 'Node.js, Express.js, RESTful APIs, MongoDB / Mongoose, JWT auth; currently learning Python and FastAPI'],
     ['DevOps & Tools', 'GitHub Actions (CI/CD), Vitest, Playwright, Git, Vite, Webpack, Postman, Vercel, Render'],
-    ['AI Tools', 'Claude Code (scaffolding, refactoring, tests, code review); Gemini API (tool calling, embeddings)'],
+    ['AI Tools', 'Claude Code for AI-assisted scaffolding, refactoring, writing tests and code review; Gemini API (tool calling, embeddings)'],
     ['Cloud', 'AWS, basic hands-on exposure (S3, EC2, IAM, CloudWatch, Lambda, SQS, SNS); MongoDB Atlas'],
   ],
   education: [

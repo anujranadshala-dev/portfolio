@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-export type IconName = 'github' | 'linkedin' | 'mail' | 'sun' | 'moon' | 'external' | 'menu' | 'close' | 'pin';
+export type IconName = 'github' | 'linkedin' | 'mail' | 'sun' | 'moon' | 'external' | 'menu' | 'close' | 'pin' | 'docs';
 
 @Component({
   selector: 'app-icon',
@@ -31,6 +31,9 @@ export type IconName = 'github' | 'linkedin' | 'mail' | 'sun' | 'moon' | 'extern
         @case ('moon') { <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" /> }
         @case ('external') {
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" />
+        }
+        @case ('docs') {
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h8" />
         }
         @case ('menu') { <path d="M4 6h16M4 12h16M4 18h16" /> }
         @case ('close') { <path d="M18 6 6 18M6 6l12 12" /> }

@@ -17,7 +17,7 @@ const contact = c.contactLines
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Anuj Rana - Resume</title>
 <style>
-  @page { size: A4; margin: 0.35in 0.5in; }
+  @page { size: A4; margin: 0.35in 0.4in; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 9.5pt; line-height: 1.27; color: #1f2937; }
   a { color: #2563eb; text-decoration: none; }

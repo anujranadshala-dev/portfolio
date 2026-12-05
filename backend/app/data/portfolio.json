@@ -98,6 +98,7 @@
       "tech": ["React 19", "TypeScript", "Node.js", "Express", "MongoDB Atlas", "Gemini API", "Razorpay", "Playwright"],
       "repo_url": "https://github.com/anujranadshala-dev/myntra-e-commerce",
       "live_url": "https://myntra-e-commerce-amber.vercel.app",
+      "docs_url": "https://myntra-api-hk37.onrender.com/api/docs/",
       "featured": true
     },
     {

@@ -14,6 +14,10 @@
               <a class="icon-btn" [href]="project.liveUrl" target="_blank" rel="noopener"
                  [attr.aria-label]="project.title + ' live demo'"><app-icon name="external" /></a>
             }
+            @if (project.docsUrl) {
+              <a class="icon-btn" [href]="project.docsUrl" target="_blank" rel="noopener"
+                 [attr.aria-label]="project.title + ' API docs'"><app-icon name="docs" /></a>
+            }
           </div>
         </div>
         <p>{{ project.description }}</p>
