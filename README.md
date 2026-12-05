@@ -33,7 +33,8 @@ portfolio/
    & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --no-pdf-header-footer `
      "--print-to-pdf=C:\portfolio\resume\Anuj-Rana-Resume.pdf" "file:///C:/portfolio/resume/resume.html"
    ```
-3. Copy the PDF to `frontend/public/` so the website's **Résumé** button serves the new version.
+3. Copy the PDF to `frontend/public/` and bump `?v=` in `resume_url` (portfolio.json) so browsers
+   do not show a cached old copy.
 
 Keep `resume/content.js` and `backend/app/data/portfolio.json` in sync.
 
