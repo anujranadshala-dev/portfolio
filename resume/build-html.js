@@ -26,24 +26,24 @@ const [role, focus] = c.headline.split(' | ');
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Anuj Rana - Resume</title>
 <style>
-  @page { size: A4; margin: 0.35in 0.4in; }
+  @page { size: A4; margin: 0.3in 0.4in; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 9.5pt; line-height: 1.25; color: #1f2937; }
+  body { margin: 0; font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 9.2pt; line-height: 1.24; color: #1f2937; }
   a { color: #2563eb; text-decoration: none; }
-  h1 { font-family: 'Segoe UI Black', 'Arial Black', 'Segoe UI', sans-serif; font-weight: 900; font-size: 27pt; line-height: 1.05; margin: 0; color: #111827; letter-spacing: 0.3px; }
+  h1 { font-family: 'Segoe UI Black', 'Arial Black', 'Segoe UI', sans-serif; font-weight: 900; font-size: 26pt; line-height: 1.05; margin: 0; color: #111827; letter-spacing: 0.3px; }
   .headline { color: #2563eb; font-weight: 700; font-size: 12pt; margin: 3px 0 5px; }
   .headline .bar { color: #9ca3af; font-weight: 400; margin: 0 5px; }
   .contact { display: flex; justify-content: space-between; flex-wrap: nowrap; font-size: 9.5pt; padding-bottom: 7px; border-bottom: 3px solid #1f2937; }
   .ci { display: inline-flex; align-items: center; gap: 5px; color: #374151; white-space: nowrap; }
   .ci svg { width: 10px; height: 10px; color: #2563eb; flex: none; }
   .sep { color: #9ca3af; margin: 0 6px; }
-  h2 { font-family: 'Segoe UI Black', 'Arial Black', 'Segoe UI', sans-serif; font-weight: 900; font-size: 11.5pt; letter-spacing: 1.2px; color: #111827; margin: 8px 0 3px; padding-bottom: 2px; border-bottom: 1px solid #d1d5db; break-after: avoid; }
+  h2 { font-family: 'Segoe UI Black', 'Arial Black', 'Segoe UI', sans-serif; font-weight: 900; font-size: 11.5pt; letter-spacing: 1.2px; color: #111827; margin: 7px 0 3px; padding-bottom: 2px; border-bottom: 1px solid #d1d5db; break-after: avoid; }
   p { margin: 0; }
   .row { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; break-inside: avoid; }
   .row .dates { color: #4b5563; font-size: 9.5pt; white-space: nowrap; }
   .co { color: #2563eb; font-weight: 400; }
-  .tech { color: #4b5563; font-size: 9.5pt; }
-  .plinks { font-size: 9.5pt; }
+  .tech { color: #4b5563; font-size: 9.2pt; }
+  .plinks { font-size: 9.2pt; }
   ul { margin: 2px 0 0; padding-left: 15px; }
   li { margin-bottom: 1px; padding-left: 2px; }
   li::marker { font-size: 8pt; }

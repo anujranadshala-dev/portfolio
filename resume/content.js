@@ -59,17 +59,23 @@ module.exports = {
       ],
     },
     {
+      title: 'GatedPulse: Invitation-only B2B2C Marketplace (Monorepo)',
+      tech: 'Angular 22 | React 19 | Redux Toolkit | Node.js | Express | MongoDB | Razorpay | Vitest | GitHub Actions',
+      links: [
+        { text: 'Live: gated-market-place-client-portal.vercel.app', url: 'https://gated-market-place-client-portal.vercel.app' },
+        { text: 'Console', url: 'https://gated-market-place-admin-portal.vercel.app' },
+        { text: 'Code: github.com/anujranadshala-dev/gated-market-place', url: 'https://github.com/anujranadshala-dev/gated-market-place' },
+      ],
+      bullets: [
+        'Express/MongoDB API, Angular 22 console (zoneless, Signals) and React 19 shop in one monorepo; invite-only stores gate products by loyalty tier, with server-side pricing (tier discounts, GST) and atomic stock reservation.',
+        'Razorpay payments confirmed only by HMAC-verified signatures and webhooks, with auto-refunds; role and tenant isolation (JWT cookies, CSRF, Zod); 59 Vitest + Supertest tests, GitHub Actions CI, Vercel deploy.',
+      ],
+    },
+    {
       title: 'Developer Portfolio',
       tech: 'Angular 22 | FastAPI | Python | GitHub Actions | Claude Code',
       bullets: [
         'Angular 22 (zoneless, Signals) frontend and FastAPI backend, built with AI-assisted development and tested in CI.',
-      ],
-    },
-    {
-      title: 'Gated Marketplace (B2B2C Monorepo)',
-      tech: 'Angular | React.js | Express | TypeScript',
-      bullets: [
-        'Express backend, Angular admin panel and React client portal; three-tier RBAC, JWT rotation, Vercel deploy.',
       ],
     },
     {

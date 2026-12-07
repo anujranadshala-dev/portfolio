@@ -54,6 +54,7 @@ class Project(ApiModel):
     tech: list[str]
     repo_url: HttpUrl | None = None
     live_url: HttpUrl | None = None
+    console_url: HttpUrl | None = None
     docs_url: HttpUrl | None = None
     featured: bool = False
 

@@ -39,6 +39,7 @@ export interface Project {
   tech: string[];
   repoUrl: string | null;
   liveUrl: string | null;
+  consoleUrl?: string | null;
   docsUrl?: string | null;
   featured: boolean;
 }

@@ -6,7 +6,7 @@
     "location": "India",
     "email": "anujranadshala@gmail.com",
     "years_of_experience": 3,
-    "resume_url": "Anuj-Rana-Resume.pdf?v=2026-12d",
+    "resume_url": "Anuj-Rana-Resume.pdf?v=2026-12e",
     "summary": [
       "I'm a frontend engineer with 3+ years of professional experience building enterprise web applications with Angular, starting from Angular 13 and keeping up with every major release since: standalone components, Signals and Signal Store, the new control flow and zoneless change detection.",
       "I work agentically with Claude Code across the whole cycle: planning features, generating and refactoring code, writing tests and reviewing changes, while I own the architecture and verify every change. That lets me ship faster without lowering quality.",
@@ -22,7 +22,7 @@
     {
       "category": "Frontend",
       "items": [
-        { "name": "Angular (13 → 22)", "level": "expert" },
+        { "name": "Angular (13 â†’ 22)", "level": "expert" },
         { "name": "TypeScript", "level": "expert" },
         { "name": "RxJS", "level": "expert" },
         { "name": "Signals & Signal Store", "level": "expert" },
@@ -57,7 +57,7 @@
         { "name": "Vite & Webpack", "level": "proficient" },
         { "name": "Vercel & Render", "level": "proficient" },
         { "name": "MongoDB Atlas", "level": "proficient" },
-        { "name": "AWS (S3, EC2, IAM, Lambda…)", "level": "familiar" }
+        { "name": "AWS (S3, EC2, IAM, Lambdaâ€¦)", "level": "familiar" }
       ]
     }
   ],
@@ -102,19 +102,20 @@
       "featured": true
     },
     {
+      "title": "GatedPulse: Invitation-only B2B2C Marketplace",
+      "description": "Monorepo with an Express/MongoDB API, an Angular 22 console (zoneless, Signals) and a React 19 shop. Invite-only stores gate products by loyalty tier, with server-side pricing (tier discounts, GST) and atomic stock reservation. Razorpay payments are confirmed only by HMAC-verified signatures and webhooks, with auto-refunds; role and tenant isolation with JWT cookies, CSRF and Zod; 59 Vitest + Supertest tests in GitHub Actions CI.",
+      "tech": ["Angular 22", "React 19", "Redux Toolkit", "Node.js", "Express", "MongoDB", "Razorpay", "Vitest", "GitHub Actions"],
+      "repo_url": "https://github.com/anujranadshala-dev/gated-market-place",
+      "live_url": "https://gated-market-place-client-portal.vercel.app",
+      "console_url": "https://gated-market-place-admin-portal.vercel.app",
+      "featured": true
+    },
+    {
       "title": "Developer Portfolio",
       "description": "This website. An Angular 22 zoneless app using Signals and httpResource, backed by a FastAPI service with a validated contact form and a GitHub Actions CI pipeline. Built with AI-assisted development using Claude Code.",
       "tech": ["Angular 22", "FastAPI", "Python", "GitHub Actions", "Claude Code"],
       "repo_url": "https://github.com/anujranadshala-dev/portfolio",
       "live_url": "https://anuj-rana-dev.vercel.app",
-      "featured": true
-    },
-    {
-      "title": "Gated Marketplace (B2B2C)",
-      "description": "Full-stack monorepo with an Express backend, an Angular admin panel and a React client portal, featuring three-tier role-based access control, JWT rotation and deployment on Vercel.",
-      "tech": ["Angular", "React", "Express", "TypeScript"],
-      "repo_url": null,
-      "live_url": null,
       "featured": true
     },
     {
